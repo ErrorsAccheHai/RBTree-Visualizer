@@ -3,27 +3,112 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Red-Black Tree Visualizer</title>
+  <meta name="theme-color" content="#10151d" />
+  <meta name="description" content="Explore how red-black trees stay balanced as you insert values." />
+  <title>Red-Black Tree Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
   <script src="https://d3js.org/d3.v7.min.js"></script>
 </head>
 <body>
-  <h1>Red-Black Tree Visualizer</h1>
-  
-  <!-- Controls Section -->
-  <div class="controls">
-    <input type="number" id="value" placeholder="Enter number" />
-    <button onclick="insertValue()">Insert</button>
-    <button onclick="clearTree()">Clear Tree</button>
-    <input type="file" id="fileInput" accept=".txt" />
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Red-Black Tree Studio home">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>STRUCTURE<span class="brand-light">LAB</span></span>
+      </a>
+      <span class="topbar-note"><span class="status-dot"></span> INTERACTIVE ALGORITHM PLAYGROUND</span>
+    </header>
+
+    <main>
+      <section class="intro">
+        <div class="eyebrow"><span>01</span> DATA STRUCTURES / SELF-BALANCING TREES</div>
+        <h1>Red-Black Tree <span>Studio</span></h1>
+        <p>Watch balance happen. Add values and follow every rotation and recolor as the tree takes shape.</p>
+      </section>
+
+      <section class="workspace" aria-label="Red-black tree visualizer">
+        <aside class="side-panel">
+          <div class="panel-heading">
+            <div>
+              <span class="section-label">INPUT</span>
+              <h2>Build your tree</h2>
+            </div>
+            <span class="step-badge">01 — 03</span>
+          </div>
+
+          <form class="insert-form" onsubmit="insertValue(); return false;">
+            <label for="value">Insert a value</label>
+            <div class="input-row">
+              <input type="number" id="value" placeholder="e.g. 42" aria-label="Number to insert" />
+              <button class="insert-button" type="submit" aria-label="Insert value">↵</button>
+            </div>
+            <span class="field-hint">Press Enter or use the arrow to add a node.</span>
+          </form>
+
+          <div class="divider"></div>
+
+          <div class="upload-block">
+            <span class="section-label">BULK INSERT</span>
+            <label class="upload-control" for="fileInput">
+              <span class="upload-icon" aria-hidden="true">↑</span>
+              <span><strong>Choose a text file</strong><small>Space or line separated values</small></span>
+              <span class="upload-arrow" aria-hidden="true">↗</span>
+            </label>
+            <input type="file" id="fileInput" accept=".txt,text/plain" />
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="legend">
+            <span class="section-label">NODE COLORS</span>
+            <div class="legend-items">
+              <span><i class="legend-dot red"></i> Red node</span>
+              <span><i class="legend-dot black"></i> Black node</span>
+            </div>
+          </div>
+
+          <button class="clear-button" type="button" onclick="clearTree()"><span aria-hidden="true">↺</span> Clear tree</button>
+        </aside>
+
+        <section class="visual-panel" aria-label="Tree visualization and workflow">
+          <div class="visual-header">
+            <div>
+              <span class="section-label">LIVE CANVAS</span>
+              <h2>Tree visualization</h2>
+            </div>
+            <span class="live-tag"><span class="status-dot"></span> LIVE</span>
+          </div>
+          <div id="tree" class="tree-canvas" role="img" aria-label="Red-black tree diagram">
+            <div class="empty-state">
+              <div class="empty-icon" aria-hidden="true"><span></span><span></span><span></span></div>
+              <strong>Your tree starts here</strong>
+              <p>Insert a number to see the first node appear.</p>
+            </div>
+          </div>
+          <div class="canvas-footer">
+            <span>Nodes are placed using binary search tree ordering.</span>
+            <span class="mono-label">RBT / VISUALIZER</span>
+          </div>
+        </section>
+      </section>
+
+      <section class="workflow-panel">
+        <div class="workflow-title">
+          <div class="workflow-icon" aria-hidden="true">↳</div>
+          <div>
+            <span class="section-label">INSERTION TRACE</span>
+            <h2>What’s happening</h2>
+          </div>
+        </div>
+        <div id="workflow" class="workflow" aria-live="polite" aria-label="Insertion workflow">Workflow events will appear here as you build the tree.</div>
+      </section>
+    </main>
+
+    <footer><span>STRUCTURELAB <span class="footer-separator">/</span> LEARN BY SEEING</span><span>RED-BLACK TREES · INSERTION</span></footer>
   </div>
-
-  <!-- Workflow log Section -->
-  <div id="workflow" class="workflow">Workflow :-</div>
-
-  <!-- Tree Visualization Section -->
-  <div id="tree"></div>
-
   <script src="script.js"></script>
 </body>
 </html>
